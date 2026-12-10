@@ -76,6 +76,7 @@ function showPage() {
     const isHome = homeSections.includes(name);
     const isStory = name === 'preview' || name === 'recipient';
     $('header').hidden = name === 'recipient';
+    $('my-story').hidden = !order;
     $('home-page').hidden = !isHome;
     $('constructor-page').hidden = name !== 'constructor';
     $('order-page').hidden = name !== 'order';
@@ -277,6 +278,7 @@ function downloadStory() {
     const story = $('story-page').cloneNode(true);
     story.hidden = false;
     story.querySelector('#recipient-header').hidden = false;
+    story.querySelector('#return-site').remove();
     story.querySelector('#preview-crumb').remove();
     story.querySelector('#preview-actions').remove();
     // В файл попадают только поздравления, без контактных данных покупателя.

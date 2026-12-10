@@ -27,7 +27,12 @@
                     <div>
                         <h1>Оригинальные<br>поздравления</h1>
                         <p>внутри любимых конфет</p>
-                        <a class="btn" href="#catalog">Выбрать набор →</a>
+                        <div class="hero-actions">
+                            <a class="btn" href="#catalog">Выбрать набор →</a>
+                            <a class="btn secondary" id="my-story" href="#recipient" hidden>
+                                Мое поздравление →
+                            </a>
+                        </div>
                     </div>
                     <img data-image="hero" alt="Конфеты ручной работы">
                 </section>
@@ -119,6 +124,7 @@
         <div id="story-page" hidden>
             <header class="recipient-header" id="recipient-header">
                 <img class="logo" data-image="logo" alt="Сладко сказано">
+                <a class="btn secondary return-site" id="return-site" href="#home">← На сайт</a>
             </header>
             <main class="recipient">
                 <div class="crumb" id="preview-crumb"><a href="#home">Главная</a> / Предварительный просмотр</div>
@@ -179,10 +185,13 @@
             <div class="summary" id="success-summary"></div>
             <div class="actions">
                 <a class="btn" href="#recipient">Открыть страницу получателя →</a>
-                <button class="btn secondary" id="download" type="button">Сохранить поздравление</button>
+                <a class="btn secondary" href="#home">На главную</a>
             </div>
-            <p class="notice">Поздравление сохраняется отдельным HTML-файлом. Сервер, платежи и сетевой QR-код в демонстрационной версии не подключены.</p>
-            <button class="text-link" id="new-order" type="button">Создать новое поздравление</button>
+            <p class="notice">Поздравление доступно на сайте до перезагрузки страницы. При желании его можно сохранить отдельным файлом. Сервер, платежи и сетевой QR-код не подключены.</p>
+            <div class="success-links">
+                <button class="text-link" id="download" type="button">Сохранить поздравление</button>
+                <button class="text-link" id="new-order" type="button">Создать новое поздравление</button>
+            </div>
         </main>
     </div>
 

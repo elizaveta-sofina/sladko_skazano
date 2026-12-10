@@ -131,7 +131,14 @@ button { border: 0; }
     cursor: not-allowed;
 }
 
-.hero .btn { margin-top: 28px; }
+/* Действия на главном экране */
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 28px;
+}
 
 .about { text-align: center; padding: 35px 0 42px; }
 
@@ -469,6 +476,10 @@ textarea.field { resize: vertical; }
 .recipient .intro { margin-bottom: 28px; }
 
 .recipient-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
     max-width: 850px;
     margin: auto;
     padding: 20px 32px;
@@ -476,6 +487,13 @@ textarea.field { resize: vertical; }
 }
 
 .recipient-header .logo { width: 190px; }
+
+.return-site {
+    min-height: 38px;
+    padding: 8px 18px;
+    font-size: 14px;
+    white-space: nowrap;
+}
 
 /* Полноэкранное послание */
 .modal {
@@ -543,6 +561,13 @@ textarea.field { resize: vertical; }
 .success h1 { margin: auto; }
 
 .success .actions { max-width: 600px; margin: 30px auto; }
+
+.success-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+}
 
 .center { text-align: center; }
 
@@ -629,7 +654,7 @@ body.modal-open { overflow: hidden; }
         gap: 24px;
     }
 
-    .hero .btn { margin-top: 20px; }
+    .hero-actions { margin-top: 20px; }
 
     .hero img { aspect-ratio: 1.6; }
 
@@ -656,6 +681,10 @@ body.modal-open { overflow: hidden; }
     .inner,.recipient { padding: 25px 20px 45px; }
 
     .recipient-header { padding: 17px 20px; }
+
+    .recipient-header .logo { width: 150px; }
+
+    .return-site { padding: 7px 12px; font-size: 13px; }
 
     .candy-grid { gap: 12px 9px; }
 
