@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сладко сказано</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="assets.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div id="app">
+        <header class="wrap header" id="header">
+            <a href="#home"><img class="logo" data-image="logo" alt="Сладко сказано"></a>
+            <nav class="nav">
+                <a href="#home">Главная</a>
+                <a href="#catalog">Каталог</a>
+                <a href="#about">О нас</a>
+                <a href="#contacts">Контакты</a>
+            </nav>
+        </header>
+
+        <!-- Главная страница -->
+        <div id="home-page">
+            <main class="wrap">
+                <section class="hero">
+                    <div>
+                        <h1>Оригинальные<br>поздравления</h1>
+                        <p>внутри любимых конфет</p>
+                        <a class="btn" href="#catalog">Выбрать набор →</a>
+                    </div>
+                    <img data-image="hero" alt="Конфеты ручной работы">
+                </section>
+
+                <section class="about" id="about">
+                    <h2>О нас</h2>
+                    <p>Мы создаем сладкие наборы с персональными посланиями.<br>
+                        Каждая конфета – теплые слова, которые делают поздравление особенным.</p>
+                </section>
+
+                <section class="catalog" id="catalog">
+                    <h2>Каталог наборов</h2>
+                    <div class="products" id="products"></div>
+                </section>
+
+                <section class="steps">
+                    <h2>Как сделать заказ?</h2>
+                    <div class="step-grid">
+                        <div class="step"><span class="num">01</span>Выберите набор в каталоге</div>
+                        <span class="arrow">→</span>
+                        <div class="step"><span class="num">02</span>Создайте поздравление</div>
+                        <span class="arrow">→</span>
+                        <div class="step"><span class="num">03</span>Оформите заказ, и мы все подготовим</div>
+                    </div>
+                </section>
+            </main>
+
+            <footer class="footer" id="contacts">
+                <div class="wrap">
+                    <div>
+                        <img class="logo" data-image="logoWhite" alt="Сладко сказано">
+                        <p>Сладкие послания<br>по особому поводу</p>
+                    </div>
+                    <div>
+                        <h3>Навигация</h3>
+                        <nav>
+                            <a href="#home">Главная</a>
+                            <a href="#catalog">Каталог</a>
+                            <a href="#about">О нас</a>
+                            <a href="#contacts">Контакты</a>
+                        </nav>
+                    </div>
+                    <div>
+                        <h3>Контакты</h3>
+                        <a class="link-vk" href="https://vk.ru/sladko_skazano" target="_blank" rel="noopener">ВКонтакте</a>
+                        <p class="photo-note">+7 999 999-99-99</p>
+                    </div>
+                </div>
+            </footer>
+        </div>
+
+        <!-- Конструктор поздравлений -->
+        <main class="inner" id="constructor-page" hidden>
+            <div class="crumb"><a href="#home">Главная</a> / Создание поздравления</div>
+            <h1>Создайте<br>свое поздравление</h1>
+            <p class="intro">Выберите конфету, добавьте персональное послание и при желании – фотографию.</p>
+            <div class="spaced">
+                <p class="minor" id="selected-product"></p>
+                <button class="text-link" id="sample" type="button">Заполнить пример</button>
+            </div>
+            <section class="section">
+                <h2>1. Выберите конфету</h2>
+                <div class="candy-grid" id="editor-candies"></div>
+            </section>
+            <section class="section">
+                <h2>2. Напишите послание</h2>
+                <div class="message-field">
+                    <textarea class="field" id="message" maxlength="100" aria-label="Личное послание" placeholder="Введите текст поздравления..."></textarea>
+                    <span class="count" id="count">0 / 100</span>
+                </div>
+            </section>
+            <section class="section">
+                <h2>3. Добавьте фотографию (по желанию)</h2>
+                <label class="upload">
+                    <input type="file" id="photo" accept="image/jpeg,image/png,image/webp">
+                    <span class="up" id="upload-icon">↑</span>
+                    <img id="photo-preview" alt="Добавленная фотография" hidden>
+                    <span id="upload-label">Загрузите фото</span>
+                </label>
+                <button class="text-link" id="remove-photo" type="button" hidden>Удалить фото</button>
+                <p class="photo-note">JPG, PNG или WEBP, до 10 МБ.</p>
+                <p class="error" id="photo-error" role="alert"></p>
+            </section>
+            <button class="btn wide" id="preview-button" type="button" disabled>Предпросмотр →</button>
+            <p class="minor center" id="progress"></p>
+        </main>
+
+        <!-- Предпросмотр и страница получателя -->
+        <div id="story-page" hidden>
+            <header class="recipient-header" id="recipient-header">
+                <img class="logo" data-image="logo" alt="Сладко сказано">
+            </header>
+            <main class="recipient">
+                <div class="crumb" id="preview-crumb"><a href="#home">Главная</a> / Предварительный просмотр</div>
+                <h1>Ваше поздравление</h1>
+                <p class="intro">Выберите конфету и прочитайте персональное послание.</p>
+                <div class="candy-grid" id="story-candies"></div>
+                <p class="notice">Нажмите на конфету, чтобы открыть поздравление.</p>
+                <div class="actions" id="preview-actions">
+                    <a class="btn secondary" href="#constructor">Вернуться к редактированию</a>
+                    <a class="btn" href="#order">Оформить заказ →</a>
+                </div>
+            </main>
+        </div>
+
+        <!-- Оформление заказа -->
+        <main class="inner" id="order-page" hidden>
+            <div class="crumb"><a href="#home">Главная</a> / Оформление заказа</div>
+            <h1>Оформление заказа</h1>
+            <div class="summary" id="order-summary"></div>
+            <form id="order-form">
+                <section class="section">
+                    <h2>Контактные данные</h2>
+                    <div class="form-grid">
+                        <label>Фамилия и имя
+                            <input class="field" name="name" minlength="2" maxlength="100" autocomplete="name" placeholder="Фамилия и имя" required>
+                        </label>
+                        <label>Телефон
+                            <input class="field" name="phone" type="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required>
+                        </label>
+                        <label>E-mail
+                            <input class="field" name="email" type="email" autocomplete="email" placeholder="E-mail" required>
+                        </label>
+                    </div>
+                </section>
+                <section class="section">
+                    <h2>Способ получения</h2>
+                    <label class="radio"><input type="radio" name="method" value="delivery">Доставка по городу</label>
+                    <label class="radio"><input type="radio" name="method" value="pickup" checked>Самовывоз</label>
+                    <div id="address-wrap" hidden>
+                        <label>Адрес доставки<input class="field" name="address" placeholder="Улица, дом, квартира"></label>
+                        <p class="minor">Стоимость доставки рассчитывается отдельно.</p>
+                    </div>
+                </section>
+                <section class="section">
+                    <h2>Комментарий к заказу</h2>
+                    <textarea class="field" name="comment" rows="4" maxlength="500" placeholder="Укажите пожелания..."></textarea>
+                </section>
+                <p class="notice">Учебный заказ: данные не отправляются на сервер, оплата не производится.</p>
+                <button class="btn wide" type="submit">Оформить заказ →</button>
+                <a class="text-link back-link" href="#preview">Вернуться к предпросмотру</a>
+            </form>
+        </main>
+
+        <!-- Подтверждение заказа -->
+        <main class="inner success" id="success-page" hidden>
+            <h1>Поздравление готово!</h1>
+            <p class="intro">Демонстрационный заказ оформлен. Теперь можно посмотреть, что получит адресат.</p>
+            <div class="summary" id="success-summary"></div>
+            <div class="actions">
+                <a class="btn" href="#recipient">Открыть страницу получателя →</a>
+                <button class="btn secondary" id="download" type="button">Сохранить поздравление</button>
+            </div>
+            <p class="notice">Поздравление сохраняется отдельным HTML-файлом. Сервер, платежи и сетевой QR-код в демонстрационной версии не подключены.</p>
+            <button class="text-link" id="new-order" type="button">Создать новое поздравление</button>
+        </main>
+    </div>
+
+    <!-- Полноэкранное послание -->
+    <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Личное послание" hidden>
+        <div class="modal-top">
+            <span id="modal-title"></span>
+            <button class="close" id="close-message" type="button" aria-label="Закрыть послание">×</button>
+        </div>
+        <div class="modal-body">
+            <img id="modal-photo" alt="Личная фотография" hidden>
+            <p id="modal-text"></p>
+        </div>
+    </div>
+</body>
+</html>
